@@ -6,6 +6,20 @@ A Minecraft: Java Edition launcher library partially made with elements from Poj
 
 This library was initially meant for use in QuestCraft but has turned into the perfect library for Minecraft: Java Edition launchers. This includes everything needed for a basic and (soon) even advanced MCJE launchers written in Java (or any other language with interop).
 
+## Offline accounts
+
+This fork adds offline (no Microsoft/Mojang authentication) account support:
+
+```java
+API.loginOffline(activity, "Steve"); // username: 3-16 chars, A-Z a-z 0-9 _
+```
+
+The account is stored locally in `<filesDir>/accounts/<uuid>.json` and launched with
+`--accessToken 0 --userType legacy`. Its UUID is derived exactly like vanilla
+(`UUID.nameUUIDFromBytes("OfflinePlayer:" + username)`), so singleplayer worlds and
+offline-mode servers see the same player identity. Offline accounts never try to refresh
+their token, so no network connection is required.
+
 ## Contributing
 
 Contributions are always welcome!

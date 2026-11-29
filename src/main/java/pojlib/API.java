@@ -239,7 +239,7 @@ public class API {
         }
 
         MinecraftAccount acc = MinecraftAccount.load(activity.getFilesDir() + "/accounts", accountUUID);
-        if(acc != null && (acc.expiresOn >= System.currentTimeMillis() || !hasConnection(activity) || acc.isDemoMode)) {
+        if(acc != null && (acc.isOffline || acc.expiresOn >= System.currentTimeMillis() || !hasConnection(activity) || acc.isDemoMode)) {
             API.profileImage = MinecraftAccount.getSkinFaceUrl(acc);
             API.profileName = acc.username;
             API.profileUUID = acc.uuid;
@@ -259,6 +259,30 @@ public class API {
         }
 
         LoginHelper.login(activity);
+    }
+
+    /**
+     * Log in with an offline (cracked) account. No Microsoft/Mojang servers are contacted:
+     * the account is created locally with the same UUID vanilla uses for offline players.
+     * Such accounts can play singleplayer and join servers with online-mode=false.
+     *
+     * @param activity Android activity object
+     * @param username Minecraft username (3-16 characters: A-Z, a-z, 0-9, _)
+     */
+    public static void loginOffline(Activity activity, String username) {
+        if (username == null || !username.matches("[A-Za-z0-9_]{3,16}")) {
+            msaMessage = "Offline login | Username must be 3-16 characters (A-Z, a-z, 0-9, _).";
+            return;
+        }
+
+        MinecraftAccount acc = MinecraftAccount.loginOffline(activity, activity.getFilesDir() + "/accounts", username);
+        currentAcc = acc;
+        profileImage = MinecraftAccount.getSkinFaceUrl(acc);
+        profileName = acc.username;
+        profileUUID = acc.uuid;
+        isDemoMode = false;
+        msaMessage = "";
+        Logger.getInstance().appendToLog("OfflineLogin | Logged in as " + acc.username + " (" + acc.uuid + ")");
     }
 
     /**

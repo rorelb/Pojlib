@@ -81,7 +81,8 @@ public class MinecraftInstances {
         public List<String> generateLaunchArgs(MinecraftAccount account) {
             String[] mcArgs = {"--username", account.username, "--version", versionName, "--gameDir", gameDir,
                     "--assetsDir", assetsDir, "--assetIndex", assetIndex, "--uuid", account.uuid.replace("-", ""),
-                    "--accessToken", account.accessToken, "--userType", account.userType, "--versionType", "release"};
+                    "--accessToken", account.accessToken, "--userType",
+                    account.userType == null ? "msa" : account.userType, "--versionType", "release"};
 
             List<String> allArgs = new ArrayList<>();
             allArgs.add("-cp");
